@@ -21,7 +21,7 @@
         "f1": 0.7786,
         "roc_auc": 0.8527
       },
-      "seconds": 0.7837,
+      "seconds": 1.3099,
       "web_exportable": false
     },
     {
@@ -39,7 +39,7 @@
         "f1": 0.7424,
         "roc_auc": 0.8434
       },
-      "seconds": 4.5465,
+      "seconds": 7.4315,
       "web_exportable": true
     },
     {
@@ -58,7 +58,7 @@
         "f1": 0.7313,
         "roc_auc": 0.85
       },
-      "seconds": 2.0259,
+      "seconds": 2.9348,
       "web_exportable": true
     },
     {
@@ -75,7 +75,7 @@
         "f1": 0.8,
         "roc_auc": 0.8688
       },
-      "seconds": 1.5742,
+      "seconds": 2.505,
       "web_exportable": true
     },
     {
@@ -93,7 +93,7 @@
         "f1": 0.7313,
         "roc_auc": 0.8188
       },
-      "seconds": 0.4238,
+      "seconds": 0.7578,
       "web_exportable": false
     }
   ],
