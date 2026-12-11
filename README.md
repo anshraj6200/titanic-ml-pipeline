@@ -2,9 +2,9 @@
 
 **Exploratory data analysis → feature engineering → model comparison → REST API → live dashboard**
 
-[![CI](https://github.com/anshraj6200/EDA-on-Titanic-Dataset/actions/workflows/ci.yml/badge.svg)](https://github.com/anshraj6200/EDA-on-Titanic-Dataset/actions/workflows/ci.yml)
+[![CI](https://github.com/anshraj6200/titanic-ml-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/anshraj6200/titanic-ml-pipeline/actions/workflows/ci.yml)
 
-**Live dashboard:** https://anshraj6200.github.io/EDA-on-Titanic-Dataset/
+**Live dashboard:** https://anshraj6200.github.io/titanic-ml-pipeline/
 
 This project began as an exploratory analysis of the Titanic passenger list and has grown into a complete machine-learning project:
 
