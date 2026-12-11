@@ -1,0 +1,7 @@
+.venv
+.git
+__pycache__
+.pytest_cache
+notebooks
+reports
+models/model.joblib

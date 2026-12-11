@@ -1,0 +1,13 @@
+[project]
+name = "titanic-survival"
+version = "2.0.0"
+description = "Titanic survival: EDA, ML model comparison, REST API and live dashboard"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = ["ignore::FutureWarning"]
+
+[tool.ruff]
+line-length = 100

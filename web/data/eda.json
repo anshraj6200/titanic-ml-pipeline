@@ -1,0 +1,331 @@
+{
+  "overview": {
+    "passengers": 891,
+    "survived": 342,
+    "survival_rate": 0.3838,
+    "median_age": 28.0,
+    "median_fare": 14.45,
+    "missing": {
+      "Age": 177,
+      "Cabin": 687,
+      "Embarked": 2
+    }
+  },
+  "by": {
+    "Sex": [
+      {
+        "group": "Female",
+        "rate": 0.742,
+        "n": 314,
+        "survived": 233
+      },
+      {
+        "group": "Male",
+        "rate": 0.1889,
+        "n": 577,
+        "survived": 109
+      }
+    ],
+    "Class": [
+      {
+        "group": "1st",
+        "rate": 0.6296,
+        "n": 216,
+        "survived": 136
+      },
+      {
+        "group": "2nd",
+        "rate": 0.4728,
+        "n": 184,
+        "survived": 87
+      },
+      {
+        "group": "3rd",
+        "rate": 0.2424,
+        "n": 491,
+        "survived": 119
+      }
+    ],
+    "Title": [
+      {
+        "group": "Mrs",
+        "rate": 0.7937,
+        "n": 126,
+        "survived": 100
+      },
+      {
+        "group": "Miss",
+        "rate": 0.7027,
+        "n": 185,
+        "survived": 130
+      },
+      {
+        "group": "Master",
+        "rate": 0.575,
+        "n": 40,
+        "survived": 23
+      },
+      {
+        "group": "Rare",
+        "rate": 0.3478,
+        "n": 23,
+        "survived": 8
+      },
+      {
+        "group": "Mr",
+        "rate": 0.1567,
+        "n": 517,
+        "survived": 81
+      }
+    ],
+    "Age band": [
+      {
+        "group": "0-12",
+        "rate": 0.5797,
+        "n": 69,
+        "survived": 40
+      },
+      {
+        "group": "13-17",
+        "rate": 0.4773,
+        "n": 44,
+        "survived": 21
+      },
+      {
+        "group": "18-29",
+        "rate": 0.3506,
+        "n": 271,
+        "survived": 95
+      },
+      {
+        "group": "30-44",
+        "rate": 0.4233,
+        "n": 215,
+        "survived": 91
+      },
+      {
+        "group": "45-59",
+        "rate": 0.4045,
+        "n": 89,
+        "survived": 36
+      },
+      {
+        "group": "60+",
+        "rate": 0.2692,
+        "n": 26,
+        "survived": 7
+      }
+    ],
+    "Family size": [
+      {
+        "group": "Alone",
+        "rate": 0.3035,
+        "n": 537,
+        "survived": 163
+      },
+      {
+        "group": "2-4",
+        "rate": 0.5788,
+        "n": 292,
+        "survived": 169
+      },
+      {
+        "group": "5+",
+        "rate": 0.1613,
+        "n": 62,
+        "survived": 10
+      }
+    ],
+    "Fare quartile": [
+      {
+        "group": "Lowest 25%",
+        "rate": 0.1973,
+        "n": 223,
+        "survived": 44
+      },
+      {
+        "group": "Lower-mid",
+        "rate": 0.3036,
+        "n": 224,
+        "survived": 68
+      },
+      {
+        "group": "Upper-mid",
+        "rate": 0.455,
+        "n": 222,
+        "survived": 101
+      },
+      {
+        "group": "Highest 25%",
+        "rate": 0.5811,
+        "n": 222,
+        "survived": 129
+      }
+    ],
+    "Port": [
+      {
+        "group": "Cherbourg",
+        "rate": 0.5536,
+        "n": 168,
+        "survived": 93
+      },
+      {
+        "group": "Queenstown",
+        "rate": 0.3896,
+        "n": 77,
+        "survived": 30
+      },
+      {
+        "group": "Southampton",
+        "rate": 0.337,
+        "n": 644,
+        "survived": 217
+      }
+    ],
+    "Deck": [
+      {
+        "group": "A",
+        "rate": 0.4667,
+        "n": 15,
+        "survived": 7
+      },
+      {
+        "group": "B",
+        "rate": 0.7447,
+        "n": 47,
+        "survived": 35
+      },
+      {
+        "group": "C",
+        "rate": 0.5932,
+        "n": 59,
+        "survived": 35
+      },
+      {
+        "group": "D",
+        "rate": 0.7576,
+        "n": 33,
+        "survived": 25
+      },
+      {
+        "group": "E",
+        "rate": 0.75,
+        "n": 32,
+        "survived": 24
+      },
+      {
+        "group": "F",
+        "rate": 0.6154,
+        "n": 13,
+        "survived": 8
+      },
+      {
+        "group": "G",
+        "rate": 0.5,
+        "n": 4,
+        "survived": 2
+      },
+      {
+        "group": "U",
+        "rate": 0.2994,
+        "n": 688,
+        "survived": 206
+      }
+    ]
+  },
+  "sex_class": [
+    {
+      "sex": "Female",
+      "class": "1st",
+      "rate": 0.9681,
+      "n": 94
+    },
+    {
+      "sex": "Female",
+      "class": "2nd",
+      "rate": 0.9211,
+      "n": 76
+    },
+    {
+      "sex": "Female",
+      "class": "3rd",
+      "rate": 0.5,
+      "n": 144
+    },
+    {
+      "sex": "Male",
+      "class": "1st",
+      "rate": 0.3689,
+      "n": 122
+    },
+    {
+      "sex": "Male",
+      "class": "2nd",
+      "rate": 0.1574,
+      "n": 108
+    },
+    {
+      "sex": "Male",
+      "class": "3rd",
+      "rate": 0.1354,
+      "n": 347
+    }
+  ],
+  "age_hist": {
+    "edges": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80
+    ],
+    "survived": [
+      27,
+      11,
+      7,
+      34,
+      39,
+      38,
+      40,
+      33,
+      18,
+      16,
+      14,
+      6,
+      6,
+      0,
+      0,
+      1
+    ],
+    "died": [
+      13,
+      11,
+      9,
+      52,
+      75,
+      68,
+      55,
+      39,
+      30,
+      25,
+      18,
+      10,
+      9,
+      4,
+      6,
+      0
+    ]
+  }
+}

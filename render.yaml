@@ -1,0 +1,7 @@
+# One-click deploy of the REST API on Render (https://render.com) free tier.
+services:
+  - type: web
+    name: titanic-survival-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
