@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Titanic Survival Analytics</title>
+  <meta name="description" content="Exploratory analysis of the Titanic passenger list, a comparison of five machine-learning models, and a survival predictor that runs in your browser.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚓</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">Titanic Survival Analytics</a>
+      <nav aria-label="Sections">
+        <a href="#explore">Explore</a>
+        <a href="#predict">Predict</a>
+        <a href="#model">Model</a>
+        <a href="#about">About</a>
+        <a href="https://github.com/anshraj6200/EDA-on-Titanic-Dataset" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <p class="eyebrow">RMS Titanic · 15 April 1912</p>
+      <h1>Who survived the Titanic, and could a model have predicted it?</h1>
+      <p class="lede">An analysis of the 891 passengers in the Kaggle training set: what separated those who lived from those who died, five machine-learning models compared, and a predictor you can try yourself. Everything runs in your browser.</p>
+      <div class="tiles" id="tiles" aria-live="polite"></div>
+    </section>
+
+    <section id="explore" class="wrap section">
+      <h2>Explore the passenger list</h2>
+      <p class="section-lede">Pick a characteristic to see the share of each group that survived. The dashed line is the overall survival rate.</p>
+      <div class="filters" role="tablist" aria-label="Group passengers by" id="dims"></div>
+      <div class="card">
+        <div class="card-head">
+          <h3 id="rate-title">Survival rate</h3>
+          <button class="link-btn" id="rate-table-toggle" aria-pressed="false">Show table</button>
+        </div>
+        <div id="rate-chart" class="chart"></div>
+        <div id="rate-table" class="table-wrap" hidden></div>
+        <p class="note" id="rate-note"></p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head"><h3>Sex and class together</h3></div>
+          <div id="heatmap" class="chart"></div>
+          <p class="note">Share who survived in each group; darker means more survived. Hover a cell for the passenger count.</p>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Age by outcome</h3></div>
+          <div class="legend" aria-hidden="true">
+            <span><i class="swatch s1"></i>Survived</span>
+            <span><i class="swatch s2"></i>Did not survive</span>
+          </div>
+          <div id="age-chart" class="chart"></div>
+          <p class="note" id="age-note"></p>
+        </div>
+      </div>
+
+      <div class="card insights">
+        <h3>What the data says</h3>
+        <ul id="insights"></ul>
+      </div>
+    </section>
+
+    <section id="predict" class="wrap section">
+      <h2>Would you have survived?</h2>
+      <p class="section-lede">Describe a passenger and the trained model estimates their chance of survival. Leave age or fare blank and they are filled in the same way the model was trained.</p>
+      <div class="grid-predict">
+        <form class="card form" id="predict-form" autocomplete="off">
+          <div class="presets" aria-label="Examples">
+            <span class="muted">Try:</span>
+            <button type="button" data-preset="first-woman">1st-class woman</button>
+            <button type="button" data-preset="third-man">3rd-class man</button>
+            <button type="button" data-preset="boy">Boy, 2nd class</button>
+            <button type="button" data-preset="big-family">Large family, 3rd class</button>
+          </div>
+          <div class="field-row">
+            <label>Class
+              <select name="Pclass">
+                <option value="1">1st</option><option value="2">2nd</option><option value="3" selected>3rd</option>
+              </select>
+            </label>
+            <label>Sex
+              <select name="Sex"><option value="female">Female</option><option value="male" selected>Male</option></select>
+            </label>
+            <label>Title
+              <select name="Title">
+                <option value="">Work it out</option>
+                <option>Mr</option><option>Mrs</option><option>Miss</option><option>Master</option>
+                <option value="Rare">Other (Dr, Rev, Col…)</option>
+              </select>
+            </label>
+          </div>
+          <div class="field-row">
+            <label>Age <input name="Age" type="number" min="0" max="100" step="1" value="28" inputmode="numeric"></label>
+            <label>Siblings or spouse aboard <input name="SibSp" type="number" min="0" max="10" value="0"></label>
+            <label>Parents or children aboard <input name="Parch" type="number" min="0" max="10" value="0"></label>
+          </div>
+          <div class="field-row">
+            <label>Fare (£, 1912) <input name="Fare" type="number" min="0" max="600" step="0.01" placeholder="Typical for class"></label>
+            <label>Boarded at
+              <select name="Embarked">
+                <option value="S" selected>Southampton</option><option value="C">Cherbourg</option><option value="Q">Queenstown</option>
+              </select>
+            </label>
+            <label>Cabin deck
+              <select name="Cabin">
+                <option value="">No cabin recorded</option>
+                <option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option>
+              </select>
+            </label>
+          </div>
+        </form>
+        <div class="card result" aria-live="polite">
+          <p class="muted">Estimated chance of survival</p>
+          <p class="big" id="prob">–</p>
+          <div class="meter" aria-hidden="true"><div id="meter-fill"></div><div id="meter-base"></div></div>
+          <p class="meter-legend muted"><span>0%</span><span id="base-label"></span><span>100%</span></p>
+          <p id="verdict"></p>
+          <p class="muted" id="similar"></p>
+          <p class="muted small" id="model-name"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="model" class="wrap section">
+      <h2>How the model was chosen</h2>
+      <p class="section-lede" id="model-lede"></p>
+      <div class="card">
+        <div class="card-head"><h3>Five models, compared</h3></div>
+        <div class="table-wrap" id="comparison"></div>
+        <p class="note">CV: mean accuracy over 5 folds of the training split (80%), ± one standard deviation. Hold-out: the untouched 20% test split. Each model's settings were tuned with a grid search inside the cross-validation.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-head"><h3>ROC curve</h3></div>
+          <div id="roc" class="chart"></div>
+          <p class="note" id="roc-note"></p>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Confusion matrix</h3></div>
+          <div id="confusion"></div>
+          <p class="note">Hold-out passengers, 50% threshold.</p>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>What the model relies on</h3></div>
+          <div id="importance" class="chart"></div>
+          <p class="note">Accuracy lost when one input column is shuffled (permutation importance, hold-out set).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="wrap section">
+      <h2>About this project</h2>
+      <div class="grid-2">
+        <div class="card prose">
+          <h3>Pipeline</h3>
+          <ol>
+            <li><strong>Validate</strong> the raw CSV: required columns, valid labels, unique IDs.</li>
+            <li><strong>Engineer features:</strong> title from the name, family size, travelling alone, cabin deck, log fare.</li>
+            <li><strong>Impute</strong> missing ages with the median for the passenger's title and missing fares with the median for their class, learned on training data only.</li>
+            <li><strong>Compare</strong> logistic regression, k-nearest neighbours, SVM, random forest and gradient boosting with stratified 5-fold cross-validation and grid search.</li>
+            <li><strong>Export</strong> the selected model to JSON. This page runs it in JavaScript; an automated test checks it matches scikit-learn to nine decimal places.</li>
+          </ol>
+        </div>
+        <div class="card prose">
+          <h3>Use it from code</h3>
+          <p>The repository includes a FastAPI service with the same model:</p>
+          <pre><code>pip install -r requirements.txt
+python -m titanic.train
+uvicorn api.main:app
+
+curl -X POST localhost:8000/predict \
+  -H "Content-Type: application/json" \
+  -d '{"pclass":1,"sex":"female","age":29}'</code></pre>
+          <p>Interactive API docs are at <code>/docs</code>. Source, notebooks and tests are on <a href="https://github.com/anshraj6200/EDA-on-Titanic-Dataset" rel="noopener">GitHub</a>.</p>
+          <p class="muted small">Data: Kaggle “Titanic: Machine Learning from Disaster” training set (891 passengers). The model reflects patterns in 1912 records and is for learning purposes only.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer muted small">Built with Python, scikit-learn and plain JavaScript · <span id="version"></span></footer>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <script src="js/model.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
